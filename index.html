@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>movies</title>
+        <style>
+  body {
+    font-family: Arial, sans-serif;
+    text-align: center;
+    background-color: #0f0f0f;
+    color: white;
+    padding: 40px;
+  }
+
+  h1 {
+    color: #f5c518;
+    font-size: 36px;
+  }
+
+  input {
+    padding: 10px;
+    width: 300px;
+    border-radius: 5px;
+    border: none;
+    font-size: 16px;
+  }
+
+  button {
+    padding: 10px 20px;
+    background-color: #f5c518;
+    color: black;
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+    cursor: pointer;
+    margin-left: 10px;
+  }
+
+  button:hover {
+    background-color: #d4a900;
+  }
+
+  #div {
+    margin-top: 30px;
+  }
+
+  #div img {
+    border-radius: 10px;
+    margin-bottom: 15px;
+  }
+
+  #div h2 {
+    color: #f5c518;
+    font-size: 28px;
+  }
+
+  #div p {
+    font-size: 16px;
+    color: #ccc;
+  }
+</style>
+    </head>
+    <body>
+        <h1>MOVIE SEARCH APP</h1>
+        <input type="text" id="movies" placeholder="type your movies">
+        <button id="search">search</button>
+        <div id="div"></div>
+        <script>
+            let input=document.getElementById("movies");
+            let btn=document.getElementById("search")
+            let div=document.getElementById("div")
+            
+            btn.addEventListener("click",function(){
+            async function jan(){
+                let x=await fetch(`http://www.omdbapi.com/?t=${input.value}&apikey=c568c70e`)
+                let y=await x.json()
+                console.log(y);
+            
+            div.innerHTML=`
+            <img src="${y.Poster}" alt="${y.Title}" width="200">
+            <h2>${y.Title}</h2>
+            <p>year:${y.Year}</p>
+            <p>rating:${y.imdbRating}</p>
+            <p>Genre:${y.Genre}</p>
+            <p>plot:${y.Plot}</p>
+            `;
+            }
+            jan();
+                
+        });
+        </script>
+    </body>
+</html>

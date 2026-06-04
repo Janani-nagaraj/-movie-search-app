@@ -1,0 +1,134 @@
+<!DOCTYPE HTML>
+<html>
+    <head>
+        <title>quiz</title>
+        <style>
+  body {
+    font-family: Arial, sans-serif;
+    text-align: center;
+    background-color: #1a1a2e;
+    color: white;
+    padding: 50px;
+  }
+
+  h1 {
+    color: #e94560;
+    font-size: 36px;
+  }
+
+  #questions {
+    font-size: 22px;
+    margin: 30px 0;
+    background-color: #16213e;
+    padding: 20px;
+    border-radius: 10px;
+  }
+
+  #options {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+
+  button {
+    width: 300px;
+    padding: 12px;
+    font-size: 16px;
+    border: none;
+    border-radius: 8px;
+    background-color: #e94560;
+    color: white;
+    cursor: pointer;
+  }
+
+  button:hover {
+    background-color: #c73652;
+  }
+
+  #score {
+    margin-top: 30px;
+    font-size: 22px;
+    color: #e94560;
+  }
+</style>
+    </head>
+    <body>
+        <h1 > Sports Quiz</h1>
+        <div id="questions">question goes here</div>
+        <div id="options">
+        <button id="a"></button>
+        <button id="b"></button>
+        <button id="c"></button>
+        <button id="d"></button>
+        </div>
+        <div id="score">score</div>
+
+        <script>
+            let questions=[
+                {
+                    question:"How many players are there are in a team?",
+                     options:["4","10","12","11"],
+                     answer:"11"
+                },
+                {
+                    question:"which team does MS Dhoni plays for in IPL?",
+                    options:["MI","RCB","CSK","RR"],
+                    answer:"CSK"
+                },
+                {
+                    question:"Which team as won the maximum IPL cup",
+                    options:["csk","rcb","mi","csk & mi"],
+                    answer:"csk & mi"
+                },
+                {
+                    question:"On which day did CSK won its 5th cup",
+                    options:["30th may","30th june","30th jan","30th dec"],
+                    answer:"30th may"
+                }
+            ];
+            let questionDiv =document.getElementById("questions");
+            let optionDIV=document.getElementById("options");
+            let scoreDIV=document.getElementById("score");
+            let btna=document.getElementById("a");
+            let btnb=document.getElementById("b");
+            let btnc=document.getElementById("c");
+            let btnd=document.getElementById("d");
+            let currentQuestions=0;
+            let score=0;
+            function loadQuestion(){
+                let current=questions[currentQuestions];
+                questionDiv.innerText=current.question;
+                btna.innerText=current.options[0];
+                btnb.innerText=current.options[1];
+                btnc.innerText=current.options[2];
+                btnd.innerText=current.options[3];
+            }
+            console.log("Script loaded");
+            loadQuestion();
+            function checkAnswer(selected) {
+  let current = questions[currentQuestions];
+  
+  if(selected === current.answer) {
+    score++;
+    scoreDIV.innerText = "Score: " + score;
+  }
+  
+  currentQuestions++;
+  
+  if(currentQuestions < questions.length) {
+    loadQuestion();
+  } else {
+    questionDiv.innerText = "Quiz finished! Your score is " + score + "/" + questions.length;
+    optionDIV.style.display = "none";
+  }
+}
+
+btna.addEventListener("click", function() { checkAnswer(btna.innerText); });
+btnb.addEventListener("click", function() { checkAnswer(btnb.innerText); });
+btnc.addEventListener("click", function() { checkAnswer(btnc.innerText); });
+btnd.addEventListener("click", function() { checkAnswer(btnd.innerText); });
+             </script>
+
+    </body>
+</html>
